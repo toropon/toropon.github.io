@@ -12,9 +12,9 @@ export const meta: MetaFunction = () => {
 export default function Index() {
   const navigate = useNavigate();
 
-  //useEffect(() => {
-  //  navigate("/list");
-  //}, []);
+  useEffect(() => {
+    navigate("/list");
+  }, []);
 
   return (
     <div className="font-sans p-4">
