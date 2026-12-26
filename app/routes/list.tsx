@@ -32,6 +32,7 @@ export default function List() {
       }
     });
 
+    console.log("fe2");
     setShopList(shopData);
   }, []);
 
@@ -46,17 +47,17 @@ export default function List() {
   };
 
   const totalCount = shopList.filter((shop) =>
-    officialCountCondition(shop)
+    officialCountCondition(shop),
   ).length;
   const visitCount = shopList.filter(
-    (shop) => officialCountCondition(shop) && shop.visited
+    (shop) => officialCountCondition(shop) && shop.visited,
   ).length;
 
   const exceptPharmacyTotalCount = shopList.filter((shop) =>
-    exceptPharmacyCountCondition(shop)
+    exceptPharmacyCountCondition(shop),
   ).length;
   const exceptPharmacyVisitCount = shopList.filter(
-    (shop) => exceptPharmacyCountCondition(shop) && shop.visited
+    (shop) => exceptPharmacyCountCondition(shop) && shop.visited,
   ).length;
 
   function officialCountCondition(shop: ShopInfo) {

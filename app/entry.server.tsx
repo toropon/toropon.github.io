@@ -1,33 +1,38 @@
-import fs from "node:fs";
-import path from "node:path";
-
-import type { EntryContext } from "@remix-run/node";
-import { RemixServer } from "@remix-run/react";
-import { renderToString } from "react-dom/server";
+import { PassThrough } from "node:stream";
+import type { EntryContext } from "react-router";
+import { createReadableStreamFromReadable } from "@react-router/node";
+import { ServerRouter } from "react-router";
+import { renderToPipeableStream } from "react-dom/server";
 
 export default function handleRequest(
   request: Request,
   responseStatusCode: number,
   responseHeaders: Headers,
-  remixContext: EntryContext
+  routerContext: EntryContext,
 ) {
-  const shellHtml = fs
-    .readFileSync(
-      path.join(process.cwd(), "app/index.html")
-    )
-    .toString();
+  return new Promise((resolve, reject) => {
+    const { pipe, abort } = renderToPipeableStream(
+      <ServerRouter context={routerContext} url={request.url} />,
+      {
+        onShellReady() {
+          responseHeaders.set("Content-Type", "text/html");
 
-  const appHtml = renderToString(
-    <RemixServer context={remixContext} url={request.url} />
-  );
+          const body = new PassThrough();
+          const stream = createReadableStreamFromReadable(body);
 
-  const html = shellHtml.replace(
-    "<!-- Remix SPA -->",
-    appHtml
-  );
+          resolve(
+            new Response(stream, {
+              headers: responseHeaders,
+              status: responseStatusCode,
+            }),
+          );
 
-  return new Response(html, {
-    headers: { "Content-Type": "text/html" },
-    status: responseStatusCode,
+          pipe(body);
+        },
+        onShellError(error: unknown) {
+          reject(error);
+        },
+      },
+    );
   });
 }
