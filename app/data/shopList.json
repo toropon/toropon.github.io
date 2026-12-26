@@ -1471,7 +1471,7 @@
     "pref": "33",
     "address": "岡山市南区西市585-1",
     "storeType": 2,
-    "visited": false,
+    "visited": true,
     "loc": {
       "lat": 34.633869,
       "lng": 133.894899
@@ -2261,7 +2261,7 @@
   {
     "code": "ZG221",
     "name": "高瀬店",
-    "pref": "34",
+    "pref": "37",
     "address": "三豊市高瀬町下勝間2475",
     "storeType": 0,
     "visited": false,
@@ -3139,6 +3139,32 @@
     "loc": {
       "lat": 34.737596,
       "lng": 135.143433
+    },
+    "closed": false
+  },
+  {
+    "code": "ZG289",
+    "name": "茶屋町店",
+    "pref": "33",
+    "address": "倉敷市茶屋町362-1",
+    "storeType": 0,
+    "visited": true,
+    "loc": {
+      "lat": 34.57602,
+      "lng": 133.823976
+    },
+    "closed": false
+  },
+  {
+    "code": "ZG290",
+    "name": "引野店",
+    "pref": "34",
+    "address": "福山市引野町三丁目22番27号",
+    "storeType": 0,
+    "visited": false,
+    "loc": {
+      "lat": 34.493945,
+      "lng": 133.413163
     },
     "closed": false
   }
